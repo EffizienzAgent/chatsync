@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.1](https://github.com/EffizienzAgent/chatsync/compare/v0.7.0...v0.7.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **api:** chat assignment endpoints accept POST only ([#14](https://github.com/EffizienzAgent/chatsync/issues/14)) ([34d787c](https://github.com/EffizienzAgent/chatsync/commit/34d787c0403eaaef297df569c6a4afb02b498ec1))
+
 ## [0.7.0](https://github.com/EffizienzAgent/chatsync/compare/v0.6.0...v0.7.0) (2026-11-09)
 
 

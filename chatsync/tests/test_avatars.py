@@ -6,7 +6,7 @@ import frappe
 
 from chatsync import api, media, sync
 from chatsync.beeper import AssetTooLarge, BeeperError
-from chatsync.tests.helpers import ChatsyncTestCase
+from chatsync.tests.helpers import ChatsyncTestCase, http_methods
 from chatsync.tests.test_inbox_unassigned import PagedBeeper, number
 from chatsync.tests.test_matching import make_contact
 from chatsync.tests.test_media import GIF, JPEG, PDF, PNG, SVG, WEBP, AssetBeeper, files_on_disk
@@ -133,7 +133,7 @@ class TestAvatarEndpoint(AvatarCase):
 			media.avatar()
 
 	def test_avatar_is_get(self):
-		self.assertEqual(frappe.allowed_http_methods_for_whitelisted_func[media.avatar], ["GET"])
+		self.assertEqual(http_methods(media.avatar), {"GET"})
 
 
 class TestAvatarUrls(AvatarCase):

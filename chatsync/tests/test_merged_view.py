@@ -3,7 +3,7 @@ from datetime import datetime
 import frappe
 
 from chatsync import api
-from chatsync.tests.helpers import ChatsyncTestCase, tag
+from chatsync.tests.helpers import ChatsyncTestCase, http_methods, tag
 from chatsync.tests.test_matching import make_contact
 from chatsync.tests.test_permissions import make_user
 
@@ -145,7 +145,7 @@ class TestContactMessages(ChatsyncTestCase):
 		self.assertEqual(self.texts(api.get_contact_messages(contact)), ["wa", "sig"])
 
 	def test_get_contact_messages_is_get(self):
-		self.assertEqual(frappe.allowed_http_methods_for_whitelisted_func[api.get_contact_messages], ["GET"])
+		self.assertEqual(http_methods(api.get_contact_messages), {"GET"})
 
 
 class TestBeeperType(ChatsyncTestCase):

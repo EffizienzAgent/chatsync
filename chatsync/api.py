@@ -386,7 +386,7 @@ def unassigned_chats(days: int = 14) -> list[dict]:
 	return beeper_call(find_unassigned_chats, None, days)
 
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def assign_chat(beeper_chat_id: str, contact: str) -> str:
 	account = session_account()
 	check_contact(contact)
@@ -486,7 +486,7 @@ def request_history(chat: str) -> None:
 		sync.enqueue("chatsync.sync.import_history", f"chatsync-history-{chat}", chat=chat)
 
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def create_contact_for_chat(beeper_chat_id: str) -> str:
 	raw, cp = direct_chat(sync.client_for(session_account()), beeper_chat_id)
 	title = raw.get("title") or cp.name or cp.username or beeper_chat_id
@@ -500,7 +500,7 @@ def create_contact_for_chat(beeper_chat_id: str) -> str:
 	return doc.name
 
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def unassign_chat(chat: str) -> None:
 	check_chat(chat, write=True)
 	beeper_chat_id, contact, network, identifier, title, group, account = frappe.db.get_value(
@@ -530,7 +530,7 @@ def unassign_chat(chat: str) -> None:
 	)
 
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def reassign_chat(chat: str, contact: str) -> str:
 	check_chat(chat, write=True)
 	check_contact(contact)

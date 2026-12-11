@@ -4,7 +4,7 @@ import frappe
 
 from chatsync import api, sync
 from chatsync.beeper import BeeperError
-from chatsync.tests.helpers import ChatsyncTestCase, tag, use_hooks
+from chatsync.tests.helpers import ChatsyncTestCase, http_methods, tag, use_hooks
 from chatsync.tests.test_matching import make_contact
 from chatsync.tests.test_permissions import make_user
 from chatsync.tests.test_sync import USER, FakeBeeper, chat_json, message
@@ -260,3 +260,8 @@ class TestAssignment(ChatsyncTestCase):
 			api.assign_chat(chat["id"], contact)
 		frappe.set_user("Administrator")
 		self.assertEqual(frappe.db.count("Chat", {"beeper_chat_id": chat["id"]}), 0)
+
+	def test_assignment_endpoints_are_post_only(self):
+		for fn in (api.assign_chat, api.create_contact_for_chat, api.unassign_chat, api.reassign_chat):
+			with self.subTest(fn=fn.__name__):
+				self.assertEqual(http_methods(fn), {"POST"})

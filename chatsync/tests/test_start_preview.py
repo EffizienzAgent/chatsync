@@ -4,7 +4,7 @@ import frappe
 
 from chatsync import api, sync
 from chatsync.beeper import BeeperError
-from chatsync.tests.helpers import ChatsyncTestCase, tag
+from chatsync.tests.helpers import ChatsyncTestCase, http_methods, tag
 from chatsync.tests.test_assignment import AssignmentBeeper
 from chatsync.tests.test_chat_view import CSRF, fake_request
 from chatsync.tests.test_matching import make_contact
@@ -212,7 +212,7 @@ class TestStartChat(BrowserCase):
 		self.assertFalse(frappe.db.exists("Chat", {"contact": self.contact}))
 
 	def test_start_chat_is_post_only(self):
-		self.assertEqual(frappe.allowed_http_methods_for_whitelisted_func[api.start_chat], ["POST"])
+		self.assertEqual(http_methods(api.start_chat), {"POST"})
 
 
 class TestPreviewChat(BrowserCase):
@@ -265,4 +265,4 @@ class TestPreviewChat(BrowserCase):
 		self.assertEqual(self.fake.calls, [])
 
 	def test_preview_is_get(self):
-		self.assertEqual(frappe.allowed_http_methods_for_whitelisted_func[api.preview_chat], ["GET"])
+		self.assertEqual(http_methods(api.preview_chat), {"GET"})

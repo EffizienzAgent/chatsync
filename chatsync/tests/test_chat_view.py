@@ -7,7 +7,7 @@ from werkzeug.wrappers import Request
 
 from chatsync import api, sync
 from chatsync.messages import upsert
-from chatsync.tests.helpers import ChatsyncTestCase, tag
+from chatsync.tests.helpers import ChatsyncTestCase, http_methods, tag
 from chatsync.tests.test_assignment import AssignmentBeeper
 from chatsync.tests.test_matching import make_contact
 from chatsync.tests.test_permissions import make_user
@@ -133,7 +133,7 @@ class TestChatView(ChatsyncTestCase):
 		self.assertEqual(self.fake.sent, [])
 
 	def test_refresh_is_post_only(self):
-		self.assertEqual(frappe.allowed_http_methods_for_whitelisted_func[api.refresh_messages], ["POST"])
+		self.assertEqual(http_methods(api.refresh_messages), {"POST"})
 
 	def test_send_rejects_session_without_csrf_token(self):
 		self.request(session_csrf=None)

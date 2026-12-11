@@ -9,6 +9,14 @@ def tag():
 	return uuid.uuid4().hex[:10]
 
 
+def http_methods(fn) -> set[str]:
+	"""The HTTP methods frappe allows for a whitelisted function, without QUERY.
+
+	Newer frappe stores them as a tuple and adds QUERY wherever GET is allowed; older frappe keeps a
+	list without QUERY. Comparing as a set without QUERY reads the same on both."""
+	return set(frappe.allowed_http_methods_for_whitelisted_func[fn]) - {"QUERY"}
+
+
 def use_hooks(case, **hooks):
 	real = frappe.get_hooks
 
